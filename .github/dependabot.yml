@@ -1,26 +1,26 @@
 version: 2
 
-# One combined pull request every quarter. Security updates still arrive when they are needed.
+# One combined pull request a week, so there is one thing to test and merge.
 multi-ecosystem-groups:
-  quarterly-updates:
+  weekly-updates:
     schedule:
-      interval: quarterly
+      interval: weekly
 
 updates:
   - package-ecosystem: pip
     directory: /
     patterns: ["*"]
-    multi-ecosystem-group: quarterly-updates
+    multi-ecosystem-group: weekly-updates
     versioning-strategy: increase-if-necessary
   - package-ecosystem: nuget
     directory: /
     patterns: ["*"]
-    multi-ecosystem-group: quarterly-updates
+    multi-ecosystem-group: weekly-updates
   - package-ecosystem: devcontainers
     directory: /
     patterns: ["*"]
-    multi-ecosystem-group: quarterly-updates
+    multi-ecosystem-group: weekly-updates
   - package-ecosystem: github-actions
     directory: /
     patterns: ["*"]
-    multi-ecosystem-group: quarterly-updates
+    multi-ecosystem-group: weekly-updates
