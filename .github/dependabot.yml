@@ -1,18 +1,26 @@
 version: 2
+
+# One combined pull request every quarter. Security updates still arrive when they are needed.
+multi-ecosystem-groups:
+  quarterly-updates:
+    schedule:
+      interval: quarterly
+
 updates:
   - package-ecosystem: pip
-    directory: "/"
-    schedule:
-      interval: weekly
+    directory: /
+    patterns: ["*"]
+    multi-ecosystem-group: quarterly-updates
+    versioning-strategy: increase-if-necessary
   - package-ecosystem: nuget
-    directory: "/"
-    schedule:
-      interval: weekly
+    directory: /
+    patterns: ["*"]
+    multi-ecosystem-group: quarterly-updates
   - package-ecosystem: devcontainers
-    directory: "/"
-    schedule:
-      interval: weekly
+    directory: /
+    patterns: ["*"]
+    multi-ecosystem-group: quarterly-updates
   - package-ecosystem: github-actions
-    directory: "/"
-    schedule:
-      interval: weekly
+    directory: /
+    patterns: ["*"]
+    multi-ecosystem-group: quarterly-updates
