@@ -1,0 +1,31 @@
+{
+  "id": "validate-retry",
+  "theme": "nocturne",
+  "width": 1360,
+  "kicker": "From text to trusted object",
+  "title": "Shape first, facts second, and a bounded way out",
+  "subtitle": "A schema can only check the shape. Your code checks the content and decides when to give up.",
+  "alt": "Pipeline in numbered steps. 1: the ticket is untrusted text. 2: it goes to the model with a schema and a description of the shape. 3: the reply is parsed and checked against the type. 4: your code checks it against the system of record. If either check fails, the exact error goes back to the model, at most three attempts. 5: it ends one of two ways: if both checks pass, the object is used; after the last failed attempt, a person takes over.",
+  "nodes": [
+    { "id": "ticket", "layout": "stack", "icon": "document", "label": "Ticket", "sub": "Untrusted text", "w": 170, "step": 1, "at": [105, 135] },
+    { "id": "model", "layout": "stack", "icon": "model", "label": "Model", "sub": "Schema plus\ndescribed shape", "w": 190, "step": 2, "tone": "violet", "at": [370, 135] },
+    { "id": "parse", "layout": "stack", "icon": "gauge", "label": "Parse and type", "sub": "Complete? Valid?", "w": 190, "step": 3, "tone": "teal", "at": [660, 135] },
+    { "id": "facts", "layout": "stack", "icon": "database", "label": "Facts and rules", "sub": "Right service?\nReal quote?", "w": 190, "step": 4, "tone": "teal", "at": [900, 135] },
+    { "id": "use", "layout": "stack", "icon": "app", "label": "Use the object", "w": 170, "step": 5, "tone": "green", "at": [1180, 135] },
+    { "id": "person", "layout": "stack", "icon": "person", "label": "A person", "sub": "No silent default", "w": 200, "step": 5, "tone": "rose", "at": [780, 390] }
+  ],
+  "groups": [
+    { "id": "checks", "label": "Your checks", "icon": "shield", "contains": ["parse", "facts"], "style": "dashed", "fill": "none", "tone": "teal" }
+  ],
+  "edges": [
+    { "from": "ticket", "to": "model" },
+    { "from": "model", "to": "parse", "fromPort": 0.5, "toPort": 0.5 },
+    { "from": "parse", "to": "facts" },
+    { "from": "checks", "to": "use", "label": "pass", "tone": "green" },
+    { "from": "checks", "to": "model", "label": "fail: send the error back", "tone": "amber", "style": "dashed", "fromSide": "top", "toSide": "top" },
+    { "from": "checks", "to": "person", "label": "out of attempts", "tone": "rose", "style": "dashed", "fromSide": "bottom", "toSide": "top" }
+  ],
+  "legend": [
+    { "type": "step", "n": "1", "label": "Order of events (5 is how it ends: one or the other)" }
+  ]
+}

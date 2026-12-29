@@ -1,0 +1,3 @@
+# The deployment copy of the course data (see the lesson README).
+src/opsdesk-agent/data/
+.venv/

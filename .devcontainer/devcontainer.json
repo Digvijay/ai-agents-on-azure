@@ -1,0 +1,33 @@
+{
+  "name": "Azure AI Agent Engineer",
+  "image": "python:3.14-slim-trixie",
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "username": "vscode",
+      "installZsh": false,
+      "installOhMyZsh": false,
+      "upgradePackages": true
+    },
+    "ghcr.io/devcontainers/features/dotnet:2": { "version": "10.0" },
+    "ghcr.io/azure/azure-dev/azd:0": {}
+  },
+  "overrideFeatureInstallOrder": [
+    "ghcr.io/devcontainers/features/common-utils",
+    "ghcr.io/devcontainers/features/dotnet",
+    "ghcr.io/azure/azure-dev/azd"
+  ],
+  "remoteUser": "vscode",
+  "remoteEnv": { "PATH": "${containerEnv:PATH}:/home/vscode/.local/bin" },
+  "hostRequirements": { "cpus": 4, "memory": "16gb", "storage": "32gb" },
+  "postCreateCommand": "pip install --quiet -r requirements.txt && python -m agentlab.server pull && dotnet build --nologo --verbosity quiet shared/dotnet/AgentLab/AgentLab.csproj",
+  "postStartCommand": "python -m agentlab.server start",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-toolsai.jupyter",
+        "ms-dotnettools.csdevkit"
+      ]
+    }
+  }
+}

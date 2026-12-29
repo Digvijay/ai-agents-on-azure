@@ -1,0 +1,24 @@
+{
+  "id": "foundry-hierarchy",
+  "theme": "nocturne",
+  "width": 1180,
+  "kicker": "Resource model",
+  "title": "The resource holds the models. A project holds one team's work.",
+  "subtitle": "Your code sends a request to the resource and names a deployment, not a model.",
+  "alt": "An Azure subscription contains a resource group, which contains one Foundry resource. The Foundry resource holds two model deployments, a chat deployment called gpt-5.4-mini and an embedding deployment called text-embedding-3-small, and two projects, one for the operations desk and one for another team. Your code, outside Azure, sends a request with model set to the deployment name to the Foundry resource.",
+  "nodes": [
+    { "id": "code", "layout": "stack", "icon": "code", "label": "Your code", "sub": "model = \"gpt-5.4-mini\"", "w": 210, "at": [110, 183] },
+    { "id": "chat", "icon": "model", "label": "`gpt-5.4-mini`", "sub": "Chat deployment", "w": 280, "tone": "violet", "at": [520, 183] },
+    { "id": "embed", "icon": "database", "label": "`text-embedding-3-small`", "sub": "Embedding deployment", "w": 280, "tone": "violet", "at": [520, 293] },
+    { "id": "desk", "icon": "team", "label": "Project: ops desk", "sub": "Agents, files, evaluations", "w": 260, "tone": "teal", "at": [860, 183] },
+    { "id": "other", "icon": "team", "label": "Project: another team", "sub": "Separate work and access", "w": 260, "style": "dashed", "at": [860, 293] }
+  ],
+  "groups": [
+    { "id": "resource", "label": "Foundry resource", "icon": "cloud", "tag": "Billing, network, keys off", "tone": "blue", "emphasis": true, "contains": ["chat", "embed", "desk", "other"] },
+    { "id": "rg", "label": "Resource group", "tag": "Delete it to delete everything", "tone": "neutral", "fill": "none", "contains": ["resource"] },
+    { "id": "sub", "label": "Azure subscription", "tag": "Quota and invoice", "tone": "neutral", "style": "dashed", "fill": "none", "contains": ["rg"] }
+  ],
+  "edges": [
+    { "from": "code", "to": "chat", "label": "request", "tone": "blue" }
+  ]
+}

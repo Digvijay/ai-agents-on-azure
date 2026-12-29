@@ -1,0 +1,122 @@
+# Copy to .github/workflows/ in your repository.
+# Only the local-gate job runs without Azure. The others need a subscription, an agent already
+# deployed once with `azd up`, the FOUNDRY_PROJECT_ENDPOINT repository variable, and federated
+# credentials for both the branch and the "production" environment. See lesson 21.
+name: agent-release
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      rollback_to:
+        description: Version number to route production back to (skips the release)
+        required: false
+
+permissions:
+  contents: read
+
+env:
+  AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+  AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+  AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+  AZURE_ENV_NAME: ${{ vars.AZURE_ENV_NAME }}
+  AZURE_LOCATION: ${{ vars.AZURE_LOCATION }}
+  AZURE_AI_MODEL_DEPLOYMENT_NAME: gpt-5.4-mini
+  FOUNDRY_PROJECT_ENDPOINT: ${{ vars.FOUNDRY_PROJECT_ENDPOINT }}
+
+jobs:
+  local-gate:
+    if: ${{ !inputs.rollback_to }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: devcontainers/ci@v0.3
+        with:
+          push: never
+          runCmd: python lessons/21-deploy-operate/ci/local_gate.py
+
+  candidate:
+    needs: local-gate
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    # One release at a time. This does not stop someone deploying by hand.
+    concurrency: agent-release
+    permissions:
+      id-token: write
+      contents: read
+    outputs:
+      version: ${{ steps.deploy.outputs.version }}
+      live: ${{ steps.pin.outputs.live }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install "azure-ai-projects~=2.12" "azure-identity~=1.27"
+      - uses: Azure/setup-azd@v2
+      - run: azd ext install microsoft.foundry
+      - run: azd auth login --client-id "$AZURE_CLIENT_ID" --federated-credential-provider github --tenant-id "$AZURE_TENANT_ID"
+
+      - name: Pin production before anything changes
+        id: pin
+        run: echo "live=$(python lessons/21-deploy-operate/ci/release.py pin-live)" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy the candidate
+        id: deploy
+        run: |
+          mkdir -p lessons/21-deploy-operate/hosted/src/opsdesk-agent/data
+          cp data/opsdesk.json lessons/21-deploy-operate/hosted/src/opsdesk-agent/data/
+          cd lessons/21-deploy-operate/hosted
+          azd provision --no-prompt
+          azd deploy --no-prompt
+          echo "version=$(python ../ci/release.py newest)" >> "$GITHUB_OUTPUT"
+
+      - name: Gate the candidate in its own session
+        run: >
+          python lessons/21-deploy-operate/gate.py --project-endpoint "$FOUNDRY_PROJECT_ENDPOINT"
+          --agent opsdesk-agent --version "${{ steps.deploy.outputs.version }}"
+
+  promote:
+    needs: candidate
+    runs-on: ubuntu-latest
+    concurrency: agent-release
+    environment: production   # add required reviewers to this environment: that is the approval
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install "azure-ai-projects~=2.12" "azure-identity~=1.27"
+      - uses: Azure/setup-azd@v2
+      - run: azd auth login --client-id "$AZURE_CLIENT_ID" --federated-credential-provider github --tenant-id "$AZURE_TENANT_ID"
+      - name: Promote the tested version
+        run: |
+          echo "Previous version, for a rollback: ${{ needs.candidate.outputs.live }}"
+          python lessons/21-deploy-operate/ci/release.py pin "${{ needs.candidate.outputs.version }}"
+
+  rollback:
+    if: ${{ inputs.rollback_to }}
+    runs-on: ubuntu-latest
+    # Its own group, so a release waiting for approval cannot delay or cancel a rollback.
+    concurrency: agent-rollback
+    environment: production
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install "azure-ai-projects~=2.12" "azure-identity~=1.27"
+      - uses: Azure/setup-azd@v2
+      - run: azd auth login --client-id "$AZURE_CLIENT_ID" --federated-credential-provider github --tenant-id "$AZURE_TENANT_ID"
+      - run: python lessons/21-deploy-operate/ci/release.py pin "$ROLLBACK_TO"
+        env:
+          ROLLBACK_TO: ${{ inputs.rollback_to }}

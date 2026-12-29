@@ -1,0 +1,27 @@
+{
+  "id": "canary-routing",
+  "theme": "nocturne",
+  "width": 1320,
+  "kicker": "Canary releases",
+  "title": "An agent endpoint cannot split traffic, so split it in front",
+  "subtitle": "Your app or gateway sends a small share of users to a second agent. The shares are examples.",
+  "alt": "Numbered flow. 1: users call your app or API gateway, which checks who they are and applies token limits. 2: it sends most users, for example 95 percent, to the current agent, or a small share, for example 5 percent, to a second agent running the candidate. Each user always goes to the same one. 3: you compare errors, gate results and cost for the two before moving everyone.",
+  "nodes": [
+    { "id": "users", "layout": "stack", "icon": "person", "label": "Users", "w": 180, "at": [110, 140] },
+    { "id": "router", "layout": "stack", "icon": "route", "label": "Your app or gateway", "sub": "Sign-in, token limits,\nwho sees which agent", "w": 250, "tone": "blue", "emphasis": true, "at": [460, 140] },
+    { "id": "current", "layout": "row", "icon": "agent", "label": "opsdesk-agent", "sub": "Current version", "w": 270, "tone": "teal", "at": [900, 50] },
+    { "id": "next", "layout": "row", "icon": "agent", "label": "opsdesk-agent-next", "sub": "Candidate", "w": 270, "tone": "amber", "style": "dashed", "at": [900, 230] },
+    { "id": "compare", "layout": "stack", "icon": "chart", "label": "Compare", "sub": "Errors, quality,\ncost", "w": 170, "tone": "violet", "at": [1180, 140] }
+  ],
+  "edges": [
+    { "from": "users", "to": "router", "step": 1 },
+    { "from": "router", "to": "current", "label": "95%", "step": 2 },
+    { "from": "router", "to": "next", "label": "5%", "step": 2, "tone": "amber" },
+    { "from": "current", "to": "compare", "step": 3, "tone": "violet" },
+    { "from": "next", "to": "compare", "step": 3, "tone": "violet" }
+  ],
+  "legend": [
+    { "type": "step", "n": "1", "label": "Order of events" },
+    { "type": "swatch", "tone": "amber", "style": "dashed", "label": "On trial" }
+  ]
+}

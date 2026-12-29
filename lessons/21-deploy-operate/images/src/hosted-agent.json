@@ -1,0 +1,27 @@
+{
+  "id": "hosted-agent",
+  "theme": "nocturne",
+  "width": 1360,
+  "kicker": "What you ship and what the platform provides",
+  "title": "A hosted agent is your web server running in Foundry's sandbox",
+  "subtitle": "The same process answers POST /responses on your laptop and in Azure.",
+  "alt": "A client calls the agent's endpoint in Foundry Agent Service with a Microsoft Entra ID token. The platform starts a sandbox for the session and forwards the request to your code on port 8088. Your code contains the hosting adapter, which answers POST /responses and GET /readiness, the agent with its read-only tools, and the data file it ships with. The agent calls a model deployment using its own identity.",
+  "nodes": [
+    { "id": "client", "layout": "stack", "icon": "app", "label": "Client", "sub": "Entra ID token", "w": 150, "at": [85, 119] },
+    { "id": "endpoint", "layout": "stack", "icon": "gateway", "label": "Agent endpoint", "sub": "Routes to one version", "w": 200, "tone": "blue", "at": [300, 119] },
+    { "id": "adapter", "layout": "stack", "icon": "server", "label": "Hosting adapter", "sub": "Port 8088: /responses\nand /readiness", "w": 230, "tone": "teal", "at": [577, 119] },
+    { "id": "agent", "layout": "stack", "icon": "agent", "label": "Agent and tools", "sub": "Read only", "w": 220, "tone": "teal", "at": [860, 119] },
+    { "id": "data", "layout": "stack", "icon": "document", "label": "opsdesk.json", "sub": "Shipped with the code", "w": 220, "at": [860, 329] },
+    { "id": "model", "layout": "stack", "icon": "model", "label": "Model deployment", "sub": "Called with the\nagent's identity", "w": 200, "tone": "violet", "at": [1170, 119] }
+  ],
+  "groups": [
+    { "id": "sandbox", "label": "Session sandbox", "tag": "You write this", "tagTone": "teal", "tone": "teal", "contains": ["adapter", "agent", "data"] }
+  ],
+  "edges": [
+    { "from": "client", "to": "endpoint" },
+    { "from": "endpoint", "to": "adapter" },
+    { "from": "adapter", "to": "agent" },
+    { "from": "agent", "to": "data", "style": "dotted" },
+    { "from": "agent", "to": "model", "tone": "violet" }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "retrieval-decides",
+  "theme": "nocturne",
+  "width": 1360,
+  "kicker": "Checkout is slow, should I restart it?",
+  "title": "Retrieval decides what the model can possibly say",
+  "subtitle": "The same question and model. Runbook step RB-101#3 says: do not restart first. Only one search put it in front of the model.",
+  "alt": "Two runs of the same question, checkout is slow, should I restart it. With vector search only, the key runbook step is at position 7, so the model never sees it and answers that restarting may help, citing a source that only says restarting drops requests. With hybrid search the key step is at position 2 and the model answers do not restart it, but cites RB-415 step 1, which is about the email queue. The citation check passed both answers.",
+  "nodes": [
+    { "id": "v-search", "layout": "stack", "icon": "search", "label": "Vector search only", "sub": "Key step at position 7:\nnot sent", "w": 280, "tone": "rose", "at": [160, 90] },
+    { "id": "v-answer", "layout": "stack", "icon": "message", "label": "Answer", "sub": "\"Yes, restarting may help\"\n[RB-204#0]", "w": 330, "tone": "rose", "at": [620, 90] },
+    { "id": "v-check", "layout": "stack", "icon": "shield", "label": "Citation check: ok", "sub": "The advice breaks the runbook", "w": 290, "at": [1100, 90] },
+    { "id": "h-search", "layout": "stack", "icon": "search", "label": "Hybrid search", "sub": "Key step at position 2:\nsent", "w": 280, "tone": "green", "at": [160, 270] },
+    { "id": "h-answer", "layout": "stack", "icon": "message", "label": "Answer", "sub": "\"No, do not restart it\"\n[RB-415#1]", "w": 330, "tone": "green", "at": [620, 270] },
+    { "id": "h-check", "layout": "stack", "icon": "shield", "label": "Citation check: ok", "sub": "RB-415#1 is about the email queue", "w": 290, "tone": "amber", "at": [1100, 270] }
+  ],
+  "edges": [
+    { "from": "v-search", "to": "v-answer", "tone": "rose" },
+    { "from": "v-answer", "to": "v-check" },
+    { "from": "h-search", "to": "h-answer", "tone": "green" },
+    { "from": "h-answer", "to": "h-check" }
+  ]
+}

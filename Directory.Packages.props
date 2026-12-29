@@ -1,0 +1,30 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="A2A" Version="1.0.0-preview" />
+    <PackageVersion Include="A2A.AspNetCore" Version="1.0.0-preview" />
+    <PackageVersion Include="Azure.AI.ContentSafety" Version="1.0.0" />
+    <PackageVersion Include="Azure.AI.Projects" Version="3.1.0" />
+    <PackageVersion Include="Azure.Identity" Version="1.21.0" />
+    <PackageVersion Include="Azure.Search.Documents" Version="12.1.0" />
+    <PackageVersion Include="GitHub.Copilot.SDK" Version="1.0.34" />
+    <PackageVersion Include="Microsoft.Agents.AI" Version="1.29.0" />
+    <PackageVersion Include="Microsoft.AI.Foundry.Local" Version="2.5.0" />
+    <PackageVersion Include="Microsoft.Agents.AI.Foundry.Hosting.Responses" Version="1.29.0-preview.261207.1" />
+    <PackageVersion Include="Microsoft.Agents.AI.Harness" Version="1.29.0" />
+    <PackageVersion Include="Microsoft.Agents.AI.OpenAI" Version="1.29.0" />
+    <PackageVersion Include="Microsoft.Agents.AI.Workflows" Version="1.29.0" />
+    <PackageVersion Include="Microsoft.Extensions.AI" Version="11.1.0" />
+    <PackageVersion Include="Microsoft.Extensions.AI.Evaluation" Version="11.1.0" />
+    <PackageVersion Include="Microsoft.Extensions.AI.Evaluation.NLP" Version="11.1.0-preview.1.26607.12" />
+    <PackageVersion Include="Microsoft.Extensions.AI.Evaluation.Quality" Version="11.1.0" />
+    <PackageVersion Include="Microsoft.Extensions.AI.OpenAI" Version="11.1.0" />
+    <PackageVersion Include="ModelContextProtocol" Version="2.5.0" />
+    <PackageVersion Include="ModelContextProtocol.AspNetCore" Version="2.5.0" />
+    <PackageVersion Include="OpenAI" Version="2.15.0" />
+    <PackageVersion Include="OpenTelemetry" Version="1.22.0" />
+    <PackageVersion Include="OpenTelemetry.Exporter.Console" Version="1.22.0" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentlab"
+version = "0.1.0"
+description = "Shared helpers for the Azure AI Agent Engineer course"
+requires-python = ">=3.11"
+
+[tool.setuptools]
+packages = ["agentlab"]

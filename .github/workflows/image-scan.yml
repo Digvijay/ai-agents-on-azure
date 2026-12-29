@@ -1,0 +1,28 @@
+name: image-scan
+
+# Rebuilds the dev container (picking up OS patches) and fails on critical findings that have a fix.
+on:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+  pull_request:
+    paths: [".devcontainer/**", "requirements.txt"]
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: devcontainers/ci@v0.3
+        with:
+          imageName: course-devcontainer
+          push: never
+      - uses: anchore/scan-action@v7
+        with:
+          image: course-devcontainer:latest
+          only-fixed: true
+          severity-cutoff: critical
+          output-format: table

@@ -1,0 +1,29 @@
+{
+  "id": "knowledge-base",
+  "theme": "nocturne",
+  "width": 1320,
+  "kicker": "Foundry IQ",
+  "title": "One retrieve request, several sources, one ranked answer",
+  "subtitle": "The knowledge base runs the searches. A model that plans them is optional.",
+  "alt": "Numbered flow. 1: your app or agent sends one retrieve request with a question and the caller's permissions to a knowledge base. 2: at low or medium effort, a model plans several searches; at minimal effort your own searches are used and no model is involved. 3: the knowledge base runs the searches against its knowledge sources, such as your index, Blob storage or SharePoint. 4: it returns passages, references and an activity log to the caller.",
+  "nodes": [
+    { "id": "app", "layout": "stack", "icon": "person", "label": "App or agent", "sub": "Question plus the\ncaller's permissions", "w": 220, "at": [130, 280] },
+    { "id": "kb", "layout": "stack", "icon": "route", "label": "Knowledge base", "sub": "Runs searches,\nreranks, merges", "w": 230, "tone": "blue", "emphasis": true, "at": [560, 280] },
+    { "id": "model", "layout": "stack", "icon": "model", "label": "Planner model", "sub": "Low or medium effort only", "w": 240, "style": "dashed", "tone": "violet", "at": [560, 60] },
+    { "id": "index", "layout": "row", "icon": "database", "label": "Your index", "sub": "Search index source", "w": 260, "tone": "teal", "at": [1070, 150] },
+    { "id": "blob", "layout": "row", "icon": "document", "label": "Blob storage", "sub": "Indexed for you", "w": 260, "tone": "teal", "at": [1070, 280] },
+    { "id": "remote", "layout": "row", "icon": "globe", "label": "SharePoint, web, more", "sub": "Some kinds are preview", "w": 260, "tone": "teal", "at": [1070, 410] }
+  ],
+  "edges": [
+    { "from": "app", "to": "kb", "label": "retrieve", "step": 1, "fromSide": "right", "toSide": "left", "fromPort": 0.3, "toPort": 0.3 },
+    { "from": "kb", "to": "model", "label": "plan searches", "step": 2, "arrow": "both", "style": "dashed", "tone": "violet" },
+    { "from": "kb", "to": "index", "label": "search", "step": 3 },
+    { "from": "kb", "to": "blob", "step": 3 },
+    { "from": "kb", "to": "remote", "step": 3 },
+    { "from": "kb", "to": "app", "label": "passages and sources", "step": 4, "fromSide": "left", "toSide": "right", "fromPort": 0.75, "toPort": 0.75, "tone": "green" }
+  ],
+  "legend": [
+    { "type": "step", "n": "1", "label": "Order of events" },
+    { "type": "line", "style": "dashed", "tone": "violet", "label": "Optional" }
+  ]
+}

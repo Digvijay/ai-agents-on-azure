@@ -1,0 +1,24 @@
+{
+  "id": "telemetry-path",
+  "theme": "nocturne",
+  "width": 1280,
+  "kicker": "Where spans go",
+  "title": "Emit once, choose the backend, redact before it leaves",
+  "subtitle": "The same spans can be printed on your machine or stored in Azure.",
+  "alt": "An agent run produces spans and metrics. They pass through a step in your process that removes content and personal data, then through an exporter. Locally the exporter prints them or keeps them in memory. In Azure it sends them to Application Insights, part of Azure Monitor, where Foundry tracing shows them.",
+  "nodes": [
+    { "id": "run", "layout": "stack", "icon": "agent", "label": "Agent run", "sub": "Spans and metrics", "w": 200, "tone": "violet", "at": [130, 90] },
+    { "id": "redact", "layout": "stack", "icon": "funnel", "label": "Redact", "sub": "Inside your process", "w": 210, "tone": "amber", "at": [420, 90] },
+    { "id": "export", "layout": "stack", "icon": "route", "label": "Exporter", "sub": "OpenTelemetry", "w": 190, "tone": "teal", "at": [700, 90] },
+    { "id": "insights", "layout": "stack", "icon": "cloud", "label": "Application Insights", "sub": "Azure Monitor", "w": 250, "tone": "blue", "at": [1060, 90] },
+    { "id": "foundry", "layout": "stack", "icon": "eye", "label": "Foundry tracing", "sub": "Traces view in your project", "w": 250, "tone": "blue", "at": [1060, 290] },
+    { "id": "local", "layout": "stack", "icon": "terminal", "label": "Console or memory", "sub": "Free, on your machine", "w": 240, "at": [700, 290] }
+  ],
+  "edges": [
+    { "from": "run", "to": "redact" },
+    { "from": "redact", "to": "export" },
+    { "from": "export", "to": "insights", "label": "in Azure" },
+    { "from": "export", "to": "local", "label": "locally" },
+    { "from": "insights", "to": "foundry", "label": "shown in" }
+  ]
+}

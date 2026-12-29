@@ -1,0 +1,29 @@
+{
+  "id": "agent-anatomy",
+  "theme": "nocturne",
+  "width": 1280,
+  "kicker": "Anatomy of an agent",
+  "title": "Model, tools, loop and memory: your code owns three of them",
+  "subtitle": "The model only proposes. What runs, what is remembered and when to stop are decisions in your program.",
+  "alt": "A goal enters your program and joins the memory, the list of messages. All messages are sent to the model, which sits outside your program. The model replies to your loop with a tool request or plain text. For a tool request the loop runs the tool, appends the result to memory and calls the model again. Plain text, or the turn limit, ends the loop and returns an answer.",
+  "nodes": [
+    { "id": "goal", "layout": "stack", "icon": "person", "label": "Goal", "sub": "From a person", "w": 160, "at": [95, 320] },
+    { "id": "memory", "layout": "stack", "icon": "database", "label": "Memory", "sub": "The messages list", "w": 210, "tone": "amber", "at": [360, 320] },
+    { "id": "model", "layout": "stack", "icon": "model", "label": "Model", "sub": "Proposes the next step", "w": 230, "tone": "violet", "at": [730, 70] },
+    { "id": "loop", "layout": "stack", "icon": "route", "label": "Loop", "sub": "Checks, counts turns", "w": 230, "tone": "teal", "at": [730, 320] },
+    { "id": "tools", "layout": "stack", "icon": "tool", "label": "Tools", "sub": "Functions you offer", "w": 210, "tone": "teal", "at": [1090, 320] },
+    { "id": "answer", "layout": "stack", "icon": "document", "label": "Answer", "sub": "Or a turn limit stop", "w": 210, "tone": "green", "at": [730, 530] }
+  ],
+  "groups": [
+    { "id": "program", "label": "Your program", "icon": "app", "contains": ["memory", "loop", "tools"], "style": "dashed", "fill": "none" }
+  ],
+  "edges": [
+    { "from": "goal", "to": "memory" },
+    { "from": "memory", "to": "model", "label": "all messages", "tone": "amber", "fromSide": "top", "toSide": "left", "fromPort": 0.85, "labelAt": 0.8 },
+    { "from": "model", "to": "loop", "label": "its reply", "tone": "violet", "fromSide": "bottom", "toSide": "top" },
+    { "from": "loop", "to": "tools", "label": "run", "tone": "teal", "fromPort": 0.3, "toPort": 0.3 },
+    { "from": "tools", "to": "loop", "label": "result", "fromPort": 0.75, "toPort": 0.75 },
+    { "from": "loop", "to": "memory", "label": "append", "tone": "amber", "fromSide": "left", "toSide": "right" },
+    { "from": "loop", "to": "answer", "label": "no tool request", "tone": "green" }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "bad-run-shapes",
+  "theme": "nocturne",
+  "width": 1360,
+  "kicker": "Four bad runs",
+  "title": "Each failure leaves a different mark in the trace",
+  "subtitle": "Only two of the four show an error status.",
+  "alt": "Four failures seen in the lesson. A broken tool: the execute_tool span is in ERROR while its parents are fine. A cut-off answer: every span is fine and only the finish reason length shows it. An agent that never looked: there is no execute_tool span at all. A truncated tool call: the chat span and its parents are in ERROR and carry no token counts.",
+  "nodes": [
+    { "id": "tool", "kind": "card", "kicker": "Run 1", "label": "A tool failed", "body": "The answer apologizes. The parents look healthy.", "chips": ["execute_tool: ERROR"], "icon": "tool", "tone": "rose", "w": 296, "anchor": "top", "at": [160, 20] },
+    { "id": "cut", "kind": "card", "kicker": "Run 2", "label": "The answer is cut", "body": "Every span is green. The text stops mid list.", "chips": ["finish: length"], "icon": "alert", "tone": "amber", "w": 296, "anchor": "top", "at": [484, 20] },
+    { "id": "guess", "kind": "card", "kicker": "Run 3", "label": "It never looked", "body": "A confident answer with no facts behind it.", "chips": ["no execute_tool span"], "icon": "eye", "tone": "violet", "w": 296, "anchor": "top", "at": [808, 20] },
+    { "id": "fail", "kind": "card", "kicker": "Run 4", "label": "The request failed", "body": "A tool call was truncated and rejected.", "chips": ["chat: ERROR", "no token counts"], "icon": "block", "tone": "rose", "w": 296, "anchor": "top", "at": [1132, 20] }
+  ],
+  "equalHeight": [["tool", "cut", "guess", "fail"]]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "history-resent",
+  "theme": "nocturne",
+  "width": 1280,
+  "kicker": "No memory between calls",
+  "title": "Each turn sends the whole conversation again",
+  "subtitle": "Input tokens measured in the notebook for a three question chat with the local model.",
+  "alt": "Three requests. Turn 1 sends the system prompt and question 1: 39 input tokens. Turn 2 sends the system prompt, question 1, answer 1 and question 2: 65 input tokens. Turn 3 sends all of that plus answer 2 and question 3: 94 input tokens. Each answer is added to the history that the next request sends.",
+  "nodes": [
+    { "id": "t1", "kind": "card", "kicker": "Turn 1", "label": "39 input tokens", "body": "The first request.", "chipsLabel": "Sent", "chips": ["system", "question 1"], "w": 320, "anchor": "top", "at": [180, 40], "tone": "teal" },
+    { "id": "t2", "kind": "card", "kicker": "Turn 2", "label": "65 input tokens", "body": "Turn 1 comes along.", "chipsLabel": "Sent", "chips": ["system", "question 1", "answer 1", "question 2"], "w": 320, "anchor": "top", "at": [600, 40], "tone": "amber" },
+    { "id": "t3", "kind": "card", "kicker": "Turn 3", "label": "94 input tokens", "body": "And so does turn 2.", "chipsLabel": "Sent", "chips": ["system", "question 1", "answer 1", "question 2", "answer 2", "question 3"], "w": 320, "anchor": "top", "at": [1020, 40], "tone": "rose" }
+  ],
+  "equalHeight": [["t1", "t2", "t3"]],
+  "edges": [
+    { "from": "t1", "to": "t2" },
+    { "from": "t2", "to": "t3" }
+  ]
+}

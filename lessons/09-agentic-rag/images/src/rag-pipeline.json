@@ -1,0 +1,36 @@
+{
+  "id": "rag-pipeline",
+  "theme": "nocturne",
+  "width": 1360,
+  "kicker": "Retrieval augmented generation",
+  "title": "Find the right pages first, then answer from them",
+  "subtitle": "Documents are cut and indexed ahead of time. Each question searches the index and sends only the best chunks to the model.",
+  "alt": "Two rows. Indexing, steps A to D, done when documents change: A, the runbooks; B, they are cut into one chunk per step with the runbook id and title; C, each chunk is turned into a vector of 1024 numbers; D, the vectors are stored in an index of 16 chunks. Answering, steps 1 to 4, done for every question: 1, a question; 2, it searches the index with keyword and vector search; 3, the top three chunks are sent to the model, which answers only from them and cites their ids; 4, code checks that every cited id was really sent.",
+  "nodes": [
+    { "id": "docs", "layout": "stack", "icon": "document", "label": "Runbooks", "sub": "4 Markdown files", "w": 200, "step": "A", "at": [140, 110] },
+    { "id": "chunk", "layout": "stack", "icon": "list", "label": "Chunk", "sub": "One step plus id and title", "w": 240, "step": "B", "at": [450, 110] },
+    { "id": "embed", "layout": "stack", "icon": "spark", "label": "Embed", "sub": "1024 numbers per chunk", "w": 230, "step": "C", "at": [760, 110] },
+    { "id": "index", "layout": "stack", "icon": "database", "label": "Index", "sub": "16 chunks and vectors", "w": 220, "step": "D", "tone": "blue", "at": [1090, 110] },
+    { "id": "question", "layout": "stack", "icon": "person", "label": "Question", "w": 180, "step": 1, "at": [140, 370] },
+    { "id": "search", "layout": "stack", "icon": "search", "label": "Search", "sub": "Keyword plus vector", "w": 220, "step": 2, "tone": "teal", "at": [450, 370] },
+    { "id": "model", "layout": "stack", "icon": "model", "label": "Model", "sub": "Answers only from sources", "w": 250, "step": 3, "tone": "violet", "at": [760, 370] },
+    { "id": "check", "layout": "stack", "icon": "shield", "label": "Citation check", "sub": "Was every cited id sent?", "w": 240, "step": 4, "tone": "amber", "at": [1090, 370] }
+  ],
+  "groups": [
+    { "id": "indexing", "label": "Indexing: when documents change", "contains": ["docs", "chunk", "embed", "index"], "fill": "none", "style": "dashed" },
+    { "id": "answering", "label": "Answering: every question", "contains": ["question", "search", "model", "check"], "fill": "none" }
+  ],
+  "edges": [
+    { "from": "docs", "to": "chunk" },
+    { "from": "chunk", "to": "embed" },
+    { "from": "embed", "to": "index" },
+    { "from": "question", "to": "search" },
+    { "from": "search", "to": "model", "label": "top 3" },
+    { "from": "model", "to": "check" },
+    { "from": "index", "to": "search", "label": "best matches", "tone": "blue", "fromSide": "bottom", "toSide": "top" }
+  ],
+  "legend": [
+    { "type": "step", "n": "A", "label": "Indexing order" },
+    { "type": "step", "n": "1", "label": "Answering order" }
+  ]
+}

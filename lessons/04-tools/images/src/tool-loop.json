@@ -1,0 +1,32 @@
+{
+  "id": "tool-loop",
+  "theme": "nocturne",
+  "width": 1360,
+  "kicker": "The tool loop",
+  "title": "The model only asks. Your code decides what runs.",
+  "subtitle": "Every tool call passes through your checks before anything happens, and the loop has a limit.",
+  "alt": "A loop in numbered steps. 1: your code sends the question and the tool list to the model. 2: the model replies with a tool call, a name and JSON arguments. 3: your code checks that the name is allowed, the arguments are valid and the action is approved. 4: only then it runs the function. 5: the result, or the refusal, goes back to the model, which repeats steps 2 to 5 as needed. 6: the loop ends in one of two ways: the model replies with a text answer, or your code reaches the turn limit and hands over to a person.",
+  "nodes": [
+    { "id": "question", "layout": "stack", "icon": "person", "label": "Question", "sub": "plus the tool list", "w": 190, "step": 1, "at": [110, 70] },
+    { "id": "model", "layout": "stack", "icon": "model", "label": "Model", "sub": "Picks a tool, or answers", "w": 250, "step": 2, "tone": "violet", "at": [480, 70] },
+    { "id": "answer", "layout": "stack", "icon": "document", "label": "Text answer", "sub": "No more tool calls", "pill": "Normal end", "w": 200, "step": 6, "tone": "green", "at": [1180, 82] },
+    { "id": "check", "layout": "stack", "icon": "shield", "label": "Check", "sub": "Allow-list, arguments, approval", "w": 250, "step": 3, "tone": "amber", "at": [480, 320] },
+    { "id": "run", "layout": "stack", "icon": "tool", "label": "Run the function", "sub": "Only if every check passed", "w": 220, "step": 4, "tone": "teal", "at": [830, 320] },
+    { "id": "limit", "layout": "stack", "icon": "gauge", "label": "Turn limit", "sub": "Hand over to a person", "pill": "Forced end", "w": 200, "step": 6, "tone": "rose", "at": [1180, 320] }
+  ],
+  "edges": [
+    { "from": "question", "to": "model" },
+    { "from": "model", "to": "answer", "label": "plain text", "tone": "green" },
+    { "from": "model", "to": "check", "label": "tool call", "tone": "violet", "fromPort": 0.3, "toPort": 0.3 },
+    { "from": "check", "to": "run", "label": "allowed" },
+    { "from": "run", "to": "model", "label": "result", "step": 5, "tone": "teal", "fromSide": "top", "toSide": "right", "toPort": 0.8 },
+    { "from": "check", "to": "model", "label": "refusal or error", "style": "dashed", "tone": "amber", "fromPort": 0.75, "toPort": 0.75 },
+    { "from": "run", "to": "limit", "label": "turns used up", "style": "dashed", "tone": "rose" }
+  ],
+  "legend": [
+    { "type": "step", "n": "1", "label": "Order of events (6 is how it ends: one or the other)" },
+    { "type": "line", "label": "Flow" },
+    { "type": "line", "style": "dashed", "tone": "amber", "label": "Refused" },
+    { "type": "line", "style": "dashed", "tone": "rose", "label": "Safety stop" }
+  ]
+}

@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- File-based apps default to AOT, which blocks the reflection used to describe tools. -->
+    <PublishAot>false</PublishAot>
+    <!-- Preview-API diagnostics from the OpenAI, Extensions.AI and Agent Framework libraries. -->
+    <NoWarn>$(NoWarn);OPENAI001;MEAI001;MAAI001;MAAIW001</NoWarn>
+  </PropertyGroup>
+</Project>

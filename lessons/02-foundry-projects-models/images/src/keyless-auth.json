@@ -1,0 +1,29 @@
+{
+  "id": "keyless-auth",
+  "theme": "nocturne",
+  "width": 1360,
+  "kicker": "Keyless authentication",
+  "title": "A short-lived token says who you are. A role says what you may do.",
+  "subtitle": "No secret is stored in the code or in .env, and each failure points at a different step.",
+  "alt": "Three steps. 1: your code asks DefaultAzureCredential for a token, which comes from az login on your machine or a managed identity in Azure and is issued by Microsoft Entra ID. 2: the code sends the request with that token to the Foundry resource. 3: the resource checks that the identity has a role such as Foundry User, then passes the request to the deployment. If no sign-in is found the call fails in your own process with ClientAuthenticationError. If the role is missing or not yet applied, the service refuses the request.",
+  "nodes": [
+    { "id": "code", "layout": "stack", "icon": "code", "label": "Your code", "sub": "DefaultAzureCredential", "w": 220, "at": [130, 80] },
+    { "id": "entra", "layout": "stack", "icon": "id-card", "label": "Microsoft Entra ID", "sub": "Issues the token", "w": 220, "tone": "violet", "at": [520, 80] },
+    { "id": "resource", "layout": "stack", "icon": "shield", "label": "Foundry resource", "sub": "Checks the role", "w": 220, "tone": "amber", "at": [860, 80] },
+    { "id": "deployment", "layout": "stack", "icon": "model", "label": "Deployment", "sub": "Answers", "w": 180, "tone": "green", "at": [1180, 80] },
+    { "id": "nologin", "layout": "stack", "icon": "block", "label": "No sign-in found", "sub": "ClientAuthenticationError\nraised in your process", "w": 250, "tone": "rose", "at": [130, 300] },
+    { "id": "norole", "layout": "stack", "icon": "lock", "label": "Role missing", "sub": "Refused with 401 or 403\nuntil the role applies", "w": 250, "tone": "rose", "at": [860, 300] }
+  ],
+  "edges": [
+    { "from": "code", "to": "entra", "label": "who am I?", "step": 1, "tone": "violet" },
+    { "from": "entra", "to": "resource", "style": "dotted", "label": "trusts", "tone": "violet" },
+    { "from": "code", "to": "resource", "label": "request with token", "step": 2, "fromSide": "bottom", "toSide": "bottom", "fromPort": 0.75, "toPort": 0.25, "via": [[320, 200], [800, 200]] },
+    { "from": "resource", "to": "deployment", "label": "allowed", "step": 3, "tone": "green" },
+    { "from": "code", "to": "nologin", "style": "dashed", "tone": "rose", "fromPort": 0.25, "toPort": 0.28, "fromSide": "bottom", "toSide": "top" },
+    { "from": "resource", "to": "norole", "style": "dashed", "tone": "rose", "fromSide": "bottom", "toSide": "top", "fromPort": 0.6, "toPort": 0.588 }
+  ],
+  "legend": [
+    { "type": "step", "n": "1", "label": "Order of events" },
+    { "type": "line", "style": "dashed", "tone": "rose", "label": "Failure" }
+  ]
+}

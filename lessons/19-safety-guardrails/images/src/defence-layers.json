@@ -1,0 +1,33 @@
+{
+  "id": "defence-layers",
+  "theme": "nocturne",
+  "width": 1420,
+  "kicker": "Defence in depth",
+  "title": "Assume the model is fooled. Your code can still say no.",
+  "subtitle": "Filters and prompt techniques lower the odds. The checks after the model decide what actually happens.",
+  "alt": "A pipeline. Untrusted text first meets probabilistic measures, spotlighting and detectors, which only lower the odds. The model, which may be fooled, then requests a tool. Three deterministic checks in your code follow: an allow-list of tools for the task, argument scope taken from your own records, and human approval for side effects. Only a request that passes all three runs the tool. A request failing any check is refused and logged. The model's reply is separately treated as untrusted before it is displayed.",
+  "nodes": [
+    { "id": "filters", "layout": "stack", "icon": "funnel", "label": "Lower the odds", "sub": "Spotlighting, detectors", "w": 200, "style": "dashed", "at": [105, 130] },
+    { "id": "model", "layout": "stack", "icon": "model", "label": "Model", "sub": "May be fooled,\nrequests a tool", "w": 160, "tone": "violet", "at": [340, 130] },
+    { "id": "allow", "layout": "stack", "icon": "list", "label": "Allow-list", "sub": "Tools for this task", "w": 180, "tone": "amber", "at": [580, 130] },
+    { "id": "scope", "layout": "stack", "icon": "lock", "label": "Scope", "sub": "Arguments from\nyour records", "w": 170, "tone": "amber", "at": [795, 130] },
+    { "id": "approval", "layout": "stack", "icon": "person", "label": "Approval", "sub": "For side effects", "w": 170, "tone": "amber", "at": [1010, 130] },
+    { "id": "tool", "layout": "stack", "icon": "tool", "label": "Tool runs", "sub": "Least privilege", "w": 160, "tone": "teal", "at": [1260, 130] },
+    { "id": "refused", "kind": "chip", "label": "Refused and logged", "icon": "block", "tone": "rose", "at": [795, 370] },
+    { "id": "output", "layout": "stack", "icon": "eye", "label": "Reply to the user", "sub": "Shown as text, never\nas markup", "w": 200, "at": [340, 370] }
+  ],
+  "groups": [
+    { "id": "code", "label": "Deterministic: your code", "tone": "amber", "contains": ["allow", "scope", "approval"], "pad": 18 }
+  ],
+  "edges": [
+    { "from": "filters", "to": "model" },
+    { "from": "model", "to": "allow" },
+    { "from": "allow", "to": "scope" },
+    { "from": "scope", "to": "approval" },
+    { "from": "approval", "to": "tool", "label": "yes", "tone": "teal" },
+    { "from": "allow", "to": "refused", "style": "dashed", "tone": "rose", "fromSide": "bottom", "toSide": "left" },
+    { "from": "scope", "to": "refused", "style": "dashed", "tone": "rose" },
+    { "from": "approval", "to": "refused", "style": "dashed", "tone": "rose", "fromSide": "bottom", "toSide": "right" },
+    { "from": "model", "to": "output", "label": "text" }
+  ]
+}

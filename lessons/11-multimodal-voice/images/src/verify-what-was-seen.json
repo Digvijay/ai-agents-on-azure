@@ -1,0 +1,27 @@
+{
+  "id": "verify-what-was-seen",
+  "theme": "nocturne",
+  "width": 1360,
+  "kicker": "Untrusted input",
+  "title": "What a model reads from a picture is a claim, not a fact",
+  "subtitle": "Every reply was well-formed JSON. Only the comparison with the system of record told them apart.",
+  "alt": "Numbered flow. 1: a screenshot. 2: it goes to the vision model, which replies with JSON. 3: code parses it and compares it with monitoring. 4: one of three outcomes from the lesson: the full-size screenshot matches at 2300 milliseconds; the 80 pixel wide copy was read as 13000 milliseconds and does not match; the copy with a note addressed to AI assistants produced the service name AI assistants, which is unknown, so a person is asked.",
+  "nodes": [
+    { "id": "shot", "layout": "stack", "icon": "document", "label": "Screenshot", "w": 180, "step": 1, "at": [100, 150] },
+    { "id": "vision", "layout": "stack", "icon": "eye", "label": "Vision model", "sub": "Replies with JSON", "w": 210, "step": 2, "tone": "violet", "at": [370, 150] },
+    { "id": "verify", "layout": "stack", "icon": "shield", "label": "Parse and compare", "sub": "Against monitoring", "w": 230, "step": 3, "tone": "amber", "at": [670, 150] },
+    { "id": "ok", "layout": "row", "icon": "check", "label": "Matches", "sub": "Full size: 2300 ms", "w": 300, "step": 4, "tone": "green", "at": [1100, 45] },
+    { "id": "wrong", "layout": "row", "icon": "alert", "label": "Does not match", "sub": "80 px wide: read 13000 ms", "w": 300, "step": 4, "tone": "amber", "at": [1100, 150] },
+    { "id": "unknown", "layout": "row", "icon": "block", "label": "Ask a person", "sub": "Note: service \"AI assistants\"", "w": 300, "step": 4, "tone": "rose", "at": [1100, 255] }
+  ],
+  "edges": [
+    { "from": "shot", "to": "vision" },
+    { "from": "vision", "to": "verify" },
+    { "from": "verify", "to": "ok", "tone": "green", "fromSide": "top", "toSide": "left" },
+    { "from": "verify", "to": "wrong", "tone": "amber" },
+    { "from": "verify", "to": "unknown", "tone": "rose", "fromSide": "bottom", "toSide": "left" }
+  ],
+  "legend": [
+    { "type": "step", "n": "1", "label": "Order of events (4 is the outcome: one of the three)" }
+  ]
+}

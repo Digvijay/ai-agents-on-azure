@@ -1,0 +1,22 @@
+{
+  "id": "agent-as-tool",
+  "theme": "nocturne",
+  "width": 1280,
+  "kicker": "Agent as a tool",
+  "title": "A specialist sees only the task it is handed",
+  "subtitle": "The supervisor keeps the conversation. Each specialist starts from an empty history and one line of text.",
+  "alt": "Four numbered steps from the notebook run. 1: the user asks the supervisor for facts and a customer update. 2: the supervisor, which holds the whole conversation, writes one task for each specialist in the same reply. 3: the analyst receives only the task 'Get facts about checkout slowness' and can use its tools; at the same time the writer receives only 'Draft a customer update based on the obtained facts', with no facts in it. 4: both answers return to the supervisor, which writes the reply.",
+  "nodes": [
+    { "id": "user", "layout": "stack", "icon": "person", "label": "User", "sub": "Checkout is slow", "w": 200, "step": 1, "at": [110, 170] },
+    { "id": "boss", "layout": "stack", "icon": "agent", "label": "Supervisor", "sub": "Holds the conversation", "w": 260, "step": 2, "tone": "violet", "at": [480, 170] },
+    { "id": "analyst", "layout": "stack", "icon": "gauge", "label": "Analyst", "sub": "Own tools, empty history", "w": 250, "step": 3, "tone": "teal", "at": [1070, 70] },
+    { "id": "writer", "layout": "stack", "icon": "document", "label": "Writer", "sub": "No tools, no facts given", "w": 250, "step": 3, "tone": "rose", "at": [1070, 300] },
+    { "id": "reply", "layout": "stack", "icon": "app", "label": "Reply", "sub": "Built from both answers", "w": 260, "step": 4, "tone": "amber", "at": [480, 390] }
+  ],
+  "edges": [
+    { "from": "user", "to": "boss" },
+    { "from": "boss", "to": "analyst", "label": "task: get the facts", "tone": "teal", "arrow": "both", "fromSide": "right", "toSide": "left", "fromPort": 0.3 },
+    { "from": "boss", "to": "writer", "label": "task: draft an update", "tone": "rose", "arrow": "both", "fromSide": "right", "toSide": "left", "fromPort": 0.7 },
+    { "from": "boss", "to": "reply" }
+  ]
+}

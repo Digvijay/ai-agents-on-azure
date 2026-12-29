@@ -1,0 +1,21 @@
+{
+  "id": "what-a-model-knows",
+  "theme": "nocturne",
+  "width": 1240,
+  "kicker": "What a language model is",
+  "title": "A model knows its training and what you send, nothing else",
+  "subtitle": "Training ends on a date. Your systems, today's facts and earlier calls are not inside it.",
+  "alt": "Two inputs reach a language model. Training data, fixed when the model was made, up to its knowledge cutoff. And the text you send in this one request: instructions, history and facts. The model predicts the next piece of text from those two. Your service health, today's date and earlier requests are not available unless you include them.",
+  "nodes": [
+    { "id": "train", "icon": "database", "label": "Training data", "sub": "Frozen at the cutoff date", "w": 290, "tone": "blue", "at": [170, 80] },
+    { "id": "send", "icon": "document", "label": "What you send now", "sub": "Instructions, history, facts", "w": 290, "tone": "teal", "at": [170, 220] },
+    { "id": "model", "layout": "stack", "icon": "model", "label": "Language model", "sub": "Predicts the next\npiece of text", "w": 220, "tone": "violet", "at": [590, 150] },
+    { "id": "reply", "icon": "document", "label": "A likely reply", "sub": "Not a checked fact", "w": 250, "tone": "amber", "at": [990, 150] },
+    { "id": "out", "icon": "lock", "label": "Out of reach", "sub": "Live systems, today, past calls", "w": 290, "tone": "rose", "style": "dashed", "at": [170, 360] }
+  ],
+  "edges": [
+    { "from": "train", "to": "model", "fromSide": "right", "toSide": "left", "toPort": 0.3 },
+    { "from": "send", "to": "model", "fromSide": "right", "toSide": "left", "toPort": 0.7 },
+    { "from": "model", "to": "reply" }
+  ]
+}

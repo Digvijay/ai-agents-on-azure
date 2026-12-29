@@ -1,0 +1,24 @@
+{
+  "roles": {
+    "viewer": {
+      "get_service_health": "allow",
+      "get_recent_deployments": "allow",
+      "get_ticket": "allow"
+    },
+    "operator": {
+      "get_service_health": "allow",
+      "get_recent_deployments": "allow",
+      "get_ticket": "allow",
+      "create_ticket": "allow",
+      "restart_service": "needs_approval"
+    },
+    "sre_lead": {
+      "get_service_health": "allow",
+      "get_recent_deployments": "allow",
+      "get_ticket": "allow",
+      "create_ticket": "allow",
+      "restart_service": "needs_approval"
+    }
+  },
+  "approver_roles": ["sre_lead"]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "agent-service-round-trip",
+  "theme": "nocturne",
+  "width": 1360,
+  "kicker": "One turn with a prompt agent",
+  "title": "The service keeps the history. Your code still runs the function.",
+  "subtitle": "A function tool makes two calls from your application for one question.",
+  "alt": "Five steps. 1: your application sends a question to Agent Service, naming the agent version and a conversation. 2: the service calls the model deployment with the instructions, the tool list and the conversation history. 3: the service returns a function_call item to your application. 4: your application checks it, runs the function and sends back function_call_output. 5: after the model has seen the result, the service returns the answer. The conversation is stored by the service.",
+  "nodes": [
+    { "id": "app", "layout": "stack", "icon": "app", "label": "Your application", "sub": "Loop with a turn limit", "w": 230, "at": [140, 80] },
+    { "id": "service", "layout": "stack", "icon": "agent", "label": "Agent Service", "sub": "Instructions and tools\nfrom one agent version", "w": 260, "tone": "blue", "emphasis": true, "at": [660, 80] },
+    { "id": "model", "layout": "stack", "icon": "model", "label": "Model deployment", "sub": "Asks for a tool, or answers", "w": 250, "tone": "violet", "at": [1140, 80] },
+    { "id": "function", "layout": "stack", "icon": "tool", "label": "Your function", "sub": "get_service_health\nchecked, then run", "w": 230, "tone": "teal", "at": [140, 320] },
+    { "id": "conversation", "layout": "stack", "icon": "database", "label": "Conversation", "sub": "Messages, calls, outputs", "w": 250, "tone": "neutral", "at": [660, 320] }
+  ],
+  "edges": [
+    { "from": "app", "to": "service", "label": "question", "step": 1, "fromPort": 0.2, "toPort": 0.239 },
+    { "from": "service", "to": "model", "label": "history + tools", "step": 2, "tone": "violet" },
+    { "from": "service", "to": "app", "label": "function_call", "step": 3, "tone": "amber", "fromPort": 0.5, "toPort": 0.5 },
+    { "from": "app", "to": "service", "label": "function_call_output", "step": 4, "tone": "teal", "fromPort": 0.85, "toPort": 0.806 },
+    { "from": "app", "to": "function", "label": "run", "arrow": "both", "tone": "teal" },
+    { "from": "service", "to": "conversation", "label": "stores items", "style": "dotted", "arrow": "both" }
+  ],
+  "legend": [
+    { "type": "step", "n": "1", "label": "Order of events" },
+    { "type": "line", "tone": "amber", "label": "Request to run code" },
+    { "type": "line", "style": "dotted", "label": "Server-side state" }
+  ],
+  "footnote": "Step 5, the answer, returns on the same path as step 3."
+}

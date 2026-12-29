@@ -1,0 +1,26 @@
+{
+  "id": "skill-trust",
+  "theme": "nocturne",
+  "width": 1232,
+  "kicker": "Third-party skills",
+  "title": "A skill is someone else's text in your agent's head",
+  "subtitle": "Review it, pin what you reviewed, and keep approval on the tools it could ask for.",
+  "alt": "Numbered steps. 1: a skill folder arrives from somewhere else. 2: a person reads every file. 3: its name and content hash are recorded. 4: at load time a filter compares the hash. 5: either the unchanged skill is offered to the agent, or a changed skill is not offered. 6: even for an offered skill, a destructive tool still waits for a person's approval.",
+  "nodes": [
+    { "id": "folder", "layout": "stack", "icon": "document", "label": "Skill folder", "sub": "From someone else", "w": 180, "step": 1, "at": [95, 90] },
+    { "id": "review", "layout": "stack", "icon": "person", "label": "Review", "sub": "Read every file", "w": 180, "step": 2, "tone": "amber", "at": [325, 90] },
+    { "id": "pin", "layout": "stack", "icon": "lock", "label": "Pin", "sub": "Name and hash", "w": 180, "step": 3, "tone": "amber", "at": [555, 90] },
+    { "id": "filter", "layout": "stack", "icon": "funnel", "label": "Filter at load", "sub": "Compare the hash", "w": 190, "step": 4, "tone": "teal", "at": [790, 90] },
+    { "id": "offered", "layout": "stack", "icon": "agent", "label": "Offered to agent", "sub": "Unchanged", "w": 210, "step": 5, "tone": "violet", "at": [1050, 90] },
+    { "id": "dropped", "layout": "stack", "icon": "shield", "label": "Not offered", "sub": "Content changed", "w": 210, "step": 5, "tone": "rose", "at": [790, 320] },
+    { "id": "approval", "layout": "stack", "icon": "person", "label": "Tool approval", "sub": "Still asks a person", "w": 210, "step": 6, "tone": "amber", "at": [1050, 320] }
+  ],
+  "edges": [
+    { "from": "folder", "to": "review" },
+    { "from": "review", "to": "pin" },
+    { "from": "pin", "to": "filter" },
+    { "from": "filter", "to": "offered", "tone": "green" },
+    { "from": "filter", "to": "dropped", "label": "hash differs", "tone": "rose", "style": "dashed" },
+    { "from": "offered", "to": "approval", "label": "restart?" }
+  ]
+}

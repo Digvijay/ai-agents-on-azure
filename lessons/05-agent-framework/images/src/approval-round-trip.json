@@ -1,0 +1,26 @@
+{
+  "id": "approval-round-trip",
+  "theme": "nocturne",
+  "width": 1280,
+  "kicker": "Tool approval",
+  "title": "Approval is two runs, with a person in between",
+  "subtitle": "The first run ends without executing anything. The second run carries the decision, in the same session.",
+  "alt": "Five numbered steps. 1: the user asks for a restart. 2: the model requests restart_service and the run returns an approval request without running the tool. 3: a person approves or rejects, which may take minutes. 4: a second run sends the answer in the same session. 5: if approved the tool runs, or if rejected it does not. Separately, an approval answer for a call the session never asked about is ignored.",
+  "nodes": [
+    { "id": "ask", "layout": "stack", "icon": "person", "label": "Run 1", "sub": "Restart checkout now", "w": 200, "step": 1, "at": [110, 80] },
+    { "id": "request", "layout": "stack", "icon": "shield", "label": "Approval request", "sub": "Nothing has run yet", "w": 210, "step": 2, "tone": "amber", "at": [400, 80] },
+    { "id": "human", "layout": "stack", "icon": "person", "label": "A person decides", "sub": "Minutes or days later", "w": 200, "step": 3, "tone": "rose", "at": [690, 80] },
+    { "id": "run2", "layout": "stack", "icon": "agent", "label": "Run 2", "sub": "Answer, same session", "w": 200, "step": 4, "tone": "violet", "at": [980, 80] },
+    { "id": "yes", "icon": "tool", "label": "Tool runs", "sub": "Answer was yes", "w": 200, "tone": "green", "step": 5, "at": [850, 260] },
+    { "id": "no", "icon": "lock", "label": "Tool does not run", "sub": "Answer was no", "w": 230, "tone": "rose", "step": 5, "at": [1100, 260] },
+    { "id": "forged", "layout": "stack", "icon": "shield", "label": "Forged approval", "sub": "Never requested: ignored", "w": 240, "tone": "rose", "style": "dashed", "at": [400, 260] }
+  ],
+  "edges": [
+    { "from": "ask", "to": "request" },
+    { "from": "request", "to": "human" },
+    { "from": "human", "to": "run2" },
+    { "from": "run2", "to": "yes", "tone": "green" },
+    { "from": "run2", "to": "no", "tone": "rose" },
+    { "from": "forged", "to": "request", "label": "matches no request", "style": "dashed", "tone": "rose" }
+  ]
+}

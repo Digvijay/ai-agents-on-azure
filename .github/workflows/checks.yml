@@ -1,0 +1,42 @@
+name: course-checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Weekly, so that SDK and model changes are caught even when nobody pushes.
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  repository:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: python scripts/check_repo.py
+
+  lessons:
+    needs: repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+      - uses: devcontainers/ci@v0.3
+        with:
+          push: never
+          runCmd: |
+            set -e
+            python -m agentlab.server start
+            python scripts/run_notebooks.py
+            for app in lessons/*/app.cs capstone/app.cs; do
+              echo "== $app"
+              (cd "$(dirname "$app")" && timeout 900 dotnet run app.cs)
+            done
+            python capstone/check.py solution

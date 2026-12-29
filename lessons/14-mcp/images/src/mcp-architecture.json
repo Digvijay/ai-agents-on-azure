@@ -1,0 +1,27 @@
+{
+  "id": "mcp-architecture",
+  "theme": "nocturne",
+  "width": 1280,
+  "kicker": "Model Context Protocol",
+  "title": "Write the server once, plug it into any host",
+  "subtitle": "The host keeps the model. Each MCP client talks to one server, which lists what it offers and runs it.",
+  "alt": "A host application, such as an agent, an IDE or a chat app, contains a model and two MCP clients. One client starts a local server as a child process and talks to it over stdio. The other client calls a remote server over Streamable HTTP, and that server reaches the APIs and data of the operations desk. Servers offer tools, resources and prompts.",
+  "nodes": [
+    { "id": "model", "layout": "stack", "icon": "model", "label": "Model", "sub": "Asks for tools", "w": 170, "tone": "violet", "at": [110, 180] },
+    { "id": "client-local", "icon": "plug", "label": "MCP client", "sub": "For local tools", "w": 200, "tone": "teal", "at": [390, 100] },
+    { "id": "client-remote", "icon": "plug", "label": "MCP client", "sub": "For the ops desk", "w": 200, "tone": "teal", "at": [390, 260] },
+    { "id": "local", "icon": "terminal", "label": "Local server", "sub": "Files, git", "w": 220, "at": [760, 100] },
+    { "id": "remote", "icon": "server", "label": "Remote server", "sub": "Tools, resources, prompts", "w": 240, "tone": "amber", "at": [760, 260] },
+    { "id": "data", "layout": "stack", "icon": "database", "label": "APIs and data", "w": 180, "at": [1100, 260] }
+  ],
+  "groups": [
+    { "id": "host", "label": "Host: agent, IDE or chat app", "icon": "app", "contains": ["model", "client-local", "client-remote"] }
+  ],
+  "edges": [
+    { "from": "model", "to": "client-local" },
+    { "from": "model", "to": "client-remote" },
+    { "from": "client-local", "to": "local", "label": "stdio", "tone": "teal" },
+    { "from": "client-remote", "to": "remote", "label": "Streamable HTTP", "tone": "teal" },
+    { "from": "remote", "to": "data" }
+  ]
+}

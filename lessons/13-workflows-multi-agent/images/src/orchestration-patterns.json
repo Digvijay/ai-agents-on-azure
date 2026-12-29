@@ -1,0 +1,29 @@
+{
+  "id": "orchestration-patterns",
+  "theme": "nocturne",
+  "width": 1360,
+  "kicker": "Orchestrations",
+  "title": "Three patterns where code, not a model, decides who goes next",
+  "subtitle": "Calls and input tokens measured in this lesson's notebook. The tasks differ, so compare the shapes, not the totals.",
+  "alt": "Three patterns. Sequential: an investigator passes the conversation to a writer, 2 model calls and 373 input tokens. Concurrent: a reliability reviewer and a support reviewer get the same input at once and plain code merges the answers, 2 model calls and 257 input tokens. Group chat: a writer and a critic take turns on a shared conversation for 6 rounds, 6 model calls and 583 input tokens.",
+  "nodes": [
+    { "id": "s1", "layout": "stack", "icon": "agent", "label": "Investigator", "sub": "Lists the facts", "w": 280, "tone": "violet", "at": [170, 110] },
+    { "id": "s2", "layout": "stack", "icon": "agent", "label": "Writer", "sub": "Writes the update", "w": 280, "tone": "violet", "at": [170, 310] },
+    { "id": "c1", "layout": "stack", "icon": "agent", "label": "Reliability", "sub": "Names a risk", "w": 180, "tone": "teal", "at": [535, 110] },
+    { "id": "c2", "layout": "stack", "icon": "agent", "label": "Support", "sub": "Names an impact", "w": 180, "tone": "teal", "at": [753, 110] },
+    { "id": "merge", "layout": "stack", "icon": "funnel", "label": "Merge", "sub": "Plain code", "w": 240, "at": [644, 310] },
+    { "id": "g1", "layout": "stack", "icon": "agent", "label": "Writer", "sub": "Writes the update", "w": 280, "tone": "amber", "at": [1118, 110] },
+    { "id": "g2", "layout": "stack", "icon": "agent", "label": "Critic", "sub": "Asked to criticise", "w": 280, "tone": "amber", "at": [1118, 310] }
+  ],
+  "groups": [
+    { "id": "seq", "label": "Sequential", "contains": ["s1", "s2"], "tag": "2 calls, 373 tokens", "tagTone": "violet" },
+    { "id": "con", "label": "Concurrent", "contains": ["c1", "c2", "merge"], "tag": "2 calls, 257 tokens", "tagTone": "teal" },
+    { "id": "chat", "label": "Group chat", "contains": ["g1", "g2"], "tag": "6 calls, 583 tokens", "tagTone": "amber" }
+  ],
+  "edges": [
+    { "from": "s1", "to": "s2" },
+    { "from": "c1", "to": "merge", "fromSide": "bottom", "toSide": "top", "toPort": 0.3 },
+    { "from": "c2", "to": "merge", "fromSide": "bottom", "toSide": "top", "toPort": 0.7 },
+    { "from": "g1", "to": "g2", "arrow": "both", "label": "6 rounds", "tone": "amber" }
+  ]
+}

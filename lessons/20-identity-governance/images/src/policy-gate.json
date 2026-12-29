@@ -1,0 +1,30 @@
+{
+  "id": "policy-gate",
+  "theme": "nocturne",
+  "width": 1360,
+  "kicker": "Identity and policy",
+  "title": "Who is asking comes from your app, never from the model",
+  "subtitle": "The model can only request a tool. The gate combines that request with the signed-in user's role.",
+  "alt": "Numbered flow. 1: a user signs in. 2: the application validates their token, which gives a name and role. 3: separately, the model requests a tool with arguments. 4: the policy gate combines the two and decides allow, deny or needs approval. 5: if approval is needed, a second person with an approver role who is not the requester decides. 6: an allowed or approved tool runs. Every decision is written to the audit log, a record and not a step, before anything runs.",
+  "nodes": [
+    { "id": "user", "layout": "stack", "icon": "person", "label": "User signs in", "w": 190, "step": 1, "at": [100, 90] },
+    { "id": "app", "layout": "stack", "icon": "app", "label": "Application", "sub": "Validates the token", "w": 200, "step": 2, "at": [390, 90] },
+    { "id": "model", "layout": "stack", "icon": "model", "label": "Model", "sub": "Writes tool name\nand arguments", "w": 200, "step": 3, "tone": "violet", "at": [390, 330] },
+    { "id": "gate", "layout": "stack", "icon": "shield", "label": "Policy gate", "sub": "Allow, deny or\nneeds approval", "w": 220, "step": 4, "tone": "amber", "at": [730, 210] },
+    { "id": "approver", "layout": "stack", "icon": "person", "label": "Second person", "sub": "Approver role,\nnot the requester", "w": 200, "step": 5, "tone": "blue", "at": [730, 470] },
+    { "id": "tool", "layout": "stack", "icon": "tool", "label": "Tool runs", "sub": "With a scoped identity", "w": 210, "step": 6, "tone": "teal", "at": [1090, 90] },
+    { "id": "audit", "layout": "stack", "icon": "database", "label": "Audit log", "sub": "Who, what, decision,\napprover", "w": 210, "tone": "neutral", "style": "dashed", "at": [1090, 330] }
+  ],
+  "edges": [
+    { "from": "user", "to": "app", "label": "token" },
+    { "from": "app", "to": "gate", "label": "name, role", "fromSide": "right", "toSide": "left", "toPort": 0.3 },
+    { "from": "model", "to": "gate", "label": "request", "tone": "violet", "fromSide": "right", "toSide": "left", "toPort": 0.7 },
+    { "from": "gate", "to": "approver", "label": "if needed", "tone": "blue", "arrow": "both" },
+    { "from": "gate", "to": "tool", "label": "allowed", "tone": "teal", "fromSide": "right", "toSide": "left", "fromPort": 0.3 },
+    { "from": "gate", "to": "audit", "label": "always", "style": "dotted", "fromSide": "right", "toSide": "left", "fromPort": 0.7 }
+  ],
+  "legend": [
+    { "type": "step", "n": "1", "label": "Order of events (5 only if approval is needed)" },
+    { "type": "swatch", "tone": "neutral", "style": "dashed", "label": "Record, not a step" }
+  ]
+}

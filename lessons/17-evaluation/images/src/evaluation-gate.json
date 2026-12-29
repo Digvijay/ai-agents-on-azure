@@ -1,0 +1,35 @@
+{
+  "id": "evaluation-gate",
+  "theme": "nocturne",
+  "width": 1420,
+  "kicker": "Evaluation",
+  "title": "Score what the agent did, then let code decide",
+  "subtitle": "Deterministic checks can block a change. A model judge only reports until it has been calibrated.",
+  "alt": "A pipeline in numbered steps. 1: a test set of inputs and expectations. 2: the agent runs every case several times. 3: each run leaves a record of the tool calls, side effects and final answer. 4: deterministic checks score that record, and an optional model judge, shown dashed, scores it too but only reports. 5: a gate compares pass rates with a stored baseline, which is data and not a step. 6: the change is blocked on any safety failure, a low overall pass rate or a regression; otherwise it can merge.",
+  "nodes": [
+    { "id": "set", "layout": "stack", "icon": "document", "label": "Test set", "sub": "Inputs and expectations", "w": 190, "step": 1, "at": [100, 80] },
+    { "id": "agent", "layout": "stack", "icon": "agent", "label": "Run the agent", "sub": "Several times per case", "w": 200, "step": 2, "tone": "violet", "at": [380, 80] },
+    { "id": "trace", "layout": "stack", "icon": "layers", "label": "Run record", "sub": "Tool calls, side effects, answer", "w": 240, "step": 3, "tone": "blue", "at": [700, 80] },
+    { "id": "checks", "layout": "stack", "icon": "check", "label": "Deterministic checks", "sub": "Same record, same verdict", "w": 220, "step": 4, "tone": "teal", "at": [1040, 80] },
+    { "id": "judge", "layout": "stack", "icon": "model", "label": "LLM judge", "sub": "Calibrate before you trust it", "w": 240, "step": 4, "style": "dashed", "at": [700, 310] },
+    { "id": "gate", "layout": "stack", "icon": "funnel", "label": "Gate", "sub": "Safety, threshold, baseline", "w": 220, "step": 5, "tone": "amber", "at": [1040, 310] },
+    { "id": "baseline", "layout": "stack", "icon": "database", "label": "Baseline", "sub": "Pass rates before the change", "w": 230, "at": [1040, 510] },
+    { "id": "merge", "kind": "chip", "label": "Pass: merge", "tone": "green", "icon": "check", "step": 6, "at": [1300, 250] },
+    { "id": "block", "kind": "chip", "label": "Fail: block", "tone": "rose", "icon": "block", "step": 6, "at": [1300, 370] }
+  ],
+  "edges": [
+    { "from": "set", "to": "agent" },
+    { "from": "agent", "to": "trace" },
+    { "from": "trace", "to": "checks" },
+    { "from": "trace", "to": "judge", "style": "dashed" },
+    { "from": "checks", "to": "gate" },
+    { "from": "judge", "to": "gate", "label": "report only", "style": "dashed" },
+    { "from": "baseline", "to": "gate", "style": "dotted" },
+    { "from": "gate", "to": "merge", "tone": "green" },
+    { "from": "gate", "to": "block", "tone": "rose" }
+  ],
+  "legend": [
+    { "type": "step", "n": "1", "label": "Order of events (boxes that share a number happen side by side or are either outcome)" },
+    { "type": "line", "style": "dotted", "label": "Stored data, not a step" }
+  ]
+}
