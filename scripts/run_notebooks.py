@@ -20,7 +20,7 @@ for path in sorted(root.glob("*/notebook.ipynb")):
     notebook = nbformat.read(path, as_version=4)
     started = time.monotonic()
     try:
-        NotebookClient(notebook, timeout=900, resources={"metadata": {"path": str(path.parent)}}).execute()
+        NotebookClient(notebook, timeout=1800, resources={"metadata": {"path": str(path.parent)}}).execute()
         print(f"PASS {path.parent.name} ({time.monotonic() - started:.0f}s)", flush=True)
         if show:
             for cell in notebook.cells:

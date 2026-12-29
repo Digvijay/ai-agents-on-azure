@@ -8,6 +8,10 @@ on:
     # Weekly, so that SDK and model changes are caught even when nobody pushes.
     - cron: "0 5 * * 1"
   workflow_dispatch:
+    inputs:
+      lessons:
+        description: Lessons to run, for example 04-tools 07-structured-output. Empty runs them all.
+        default: ""
 
 permissions:
   contents: read
@@ -22,21 +26,40 @@ jobs:
           python-version: "3.14"
       - run: python scripts/check_repo.py
 
+  # Every lesson takes hours on a small runner, and private repositories have limited minutes. So this runs by
+  # itself only in a public repository. In a private one, start it from the Actions tab.
   lessons:
     needs: repository
+    if: github.event_name == 'workflow_dispatch' || github.event.repository.visibility == 'public'
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [python, dotnet]
     steps:
       - uses: actions/checkout@v7
       - uses: devcontainers/ci@v0.3
+        env:
+          PART: ${{ matrix.part }}
+          LESSONS: ${{ inputs.lessons }}
         with:
           push: never
+          env: |
+            PART
+            LESSONS
           runCmd: |
             set -e
             python -m agentlab.server start
-            python scripts/run_notebooks.py
-            for app in lessons/*/app.cs capstone/app.cs; do
-              echo "== $app"
-              (cd "$(dirname "$app")" && timeout 900 dotnet run app.cs)
-            done
-            python capstone/check.py solution
+            if [ "$PART" = python ]; then
+              python scripts/run_notebooks.py $LESSONS
+              python capstone/check.py solution
+            else
+              [ -n "$LESSONS" ] || LESSONS=$(ls lessons)
+              for lesson in $LESSONS; do
+                echo "== $lesson"
+                (cd "lessons/$lesson" && timeout 1800 dotnet run app.cs)
+              done
+              echo "== capstone"
+              (cd capstone && timeout 1800 dotnet run app.cs)
+            fi
