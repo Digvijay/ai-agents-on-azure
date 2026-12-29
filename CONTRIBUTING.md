@@ -1,5 +1,21 @@
 # Contributing
 
+Corrections, clearer explanations and new exercises are all welcome.
+
+## Propose a change
+
+1. For a typo or a small fix, open a pull request directly. For anything larger, open an issue first, so
+   nobody writes a lesson that does not fit.
+2. Fork the repository, open it in its dev container and make the change on a branch.
+3. Run the checks under [Check your change](#check-your-change).
+4. Open a pull request that says what changes and why.
+
+Found something wrong but have no time to fix it? An issue with the lesson, the command and what you saw
+is just as useful. Report security problems privately, as described in [SECURITY.md](SECURITY.md).
+
+Everyone follows the [code of conduct](CODE_OF_CONDUCT.md). By contributing, you agree that your work is
+published under the [MIT license](LICENSE).
+
 ## Lesson layout
 
 ```

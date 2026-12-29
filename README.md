@@ -141,3 +141,7 @@ scripts/           run notebooks, check the repository
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). This is a community learning project, not official Microsoft
 documentation.
+
+## License
+
+[MIT](LICENSE). The software that the lessons install has its own licenses.
