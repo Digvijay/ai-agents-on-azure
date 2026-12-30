@@ -6,4 +6,4 @@ __pycache__/
 bin/
 obj/
 .agentlab/
-images/src/
+**/images/src/
