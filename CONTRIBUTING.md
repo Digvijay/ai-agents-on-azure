@@ -79,9 +79,8 @@ engineer who wants depth. On top of the structure above:
 
 ## Diagrams
 
-Diagrams are JSON specs in `lessons/NN-name/images/src/`, rendered to SVG and PNG with the
-`scenario-diagrams` agent skill (theme `nocturne`), which also fails a diagram with overlapping or
-unreadable content. Embed the PNG with descriptive alt text. Commit the spec and both outputs.
+Pictures are PNG files with descriptive alt text. If your change needs a new one, describe it in your pull
+request and a maintainer will draw it in the course's style.
 
 ## Code rules
 
